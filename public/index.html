@@ -126,7 +126,7 @@ html.lock{overflow:hidden}
 .kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:32px}
 .kid{background:var(--card);border:1px solid var(--line);padding:20px 20px 22px}
 .kid b{display:block;font-family:"Bodoni Moda",serif;font-weight:400;font-size:20px;line-height:1.2;margin:2px 0 8px}
-.kid small{display:block;font-size:13px;color:var(--soft)}.kid p{margin:10px 0 0;font-size:14.5px;color:var(--soft)}
+.kid a{color:var(--tan);text-underline-offset:3px}.kid small{display:block;font-size:13px;color:var(--soft)}.kid p{margin:10px 0 0;font-size:14.5px;color:var(--soft)}
 .dog .in{padding:26px 24px 28px;display:flex;flex-direction:column;flex:1}
 .call{font-family:"Bodoni Moda",serif;font-style:italic;color:var(--tan);font-size:18px}
 .dog h3{margin:2px 0 14px}
@@ -383,15 +383,15 @@ const K=[
  ["Berry","Absolut Berry Acai Royal Brand","vrh A · 2017","Šampion, Klubový vítěz veteránů 2025"],
  ["Rokýsek","Absolut Wild Tea Royal Brand","vrh A · 2017",""],
  ["Ruby","Absolut Ruby Red Royal Brand","vrh A · 2017",""],
- ["Beauty","Beauty with Heartie Royal Brand","vrh B · 2021","Klubový šampion BC ČR 2025 · v létě 2026 maminka vrhu v chovatelské stanici Bee Maybe"],
+ ["Beauty","Beauty with Heartie Royal Brand","vrh B · 2021","Klubový šampion BC ČR 2025 · v létě 2026 maminka vrhu v chovatelské stanici",["Bee Maybe","https://beemaybe.com/"]],
  ["Maggie","Born to be Magic Royal Brand","vrh B · 2021","agility"],
  ["Amynka","Cupcake Diva Royal Brand","vrh C · 2023",""],
  ["Kešu","Cashew Cream Royal Brand","vrh C · 2023","Nadějná 1 – Prague Expo Dog 2023"],
  ["Sůša","Cookie Princess Royal Brand","vrh C · 2023","1. místo bíglů v canicrossu, MČR v mushingu 2024"],
  ["Bailey","Cotton Candy Royal Brand","vrh C · 2023",""],
- ["Karamelka","Caramel Queen Royal Brand","vrh C · 2023 · dnes v chovatelské stanici Bee Maybe","CAC – MVP České Budějovice 2025"]
+ ["Karamelka","Caramel Queen Royal Brand","vrh C · 2023 · dnes v chovatelské stanici","CAC – MVP České Budějovice 2025",["Bee Maybe","https://beemaybe.com/"]]
 ];
-document.getElementById("kids").innerHTML=K.map(k=>`<div class="kid rv"><span class="call">${esc(k[0])}</span><b>${esc(k[1])}</b><small>${esc(k[2])}</small>${k[3]?`<p>${esc(k[3])}</p>`:""}</div>`).join("");
+document.getElementById("kids").innerHTML=K.map(k=>`<div class="kid rv"><span class="call">${esc(k[0])}</span><b>${esc(k[1])}</b><small>${esc(k[2])}${k[4]&&!k[3].includes("stanici")?` <a href="${k[4][1]}" target="_blank" rel="noopener">${esc(k[4][0])}</a>`:""}</small>${k[3]?`<p>${esc(k[3])}${k[4]&&k[3].includes("stanici")?` <a href="${k[4][1]}" target="_blank" rel="noopener">${esc(k[4][0])}</a>`:""}</p>`:""}</div>`).join("");
 
 const L={
  A:{sire:["Otec","ICh. Fernet Stock Tergyan"],dam:["Matka","ICh. Brandy Tergy"],meta:"Narozen 22. 3. 2017 · 3 pejsci a 2 fenky",pups:[["Absolut Cherrykran Royal Brand","Béda"],["Absolut Berry Acai Royal Brand","Berry"],["Absolut Wild Tea Royal Brand","Rokýsek"],["Absolut Ruby Red Royal Brand","Ruby"],["Ch. Absolut Vanilia Royal Brand","Roxy"]]},
