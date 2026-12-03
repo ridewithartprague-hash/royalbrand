@@ -19,6 +19,8 @@ Až se chovatelka příště ozve, připomeň jí tyto body. Hotové body smaž.
   - Ferda: Interšampion, Český junior šampion.
   - Elsa a Krémík: Interšampion.
 
+- **Bee Maybe** (stanice, kde je Karamelka a kde měla vrh Beauty): má web nebo Facebook? Odkaz jsem na internetu nenašel. Až ho chovatelka pošle, doplň ho na kartičky Karamelky a Beauty.
+
 ## Fotky (public/foto/)
 - Portréty: brandy, calvin, ferda, roxy, elsa, kremik, mia.jpg.
 - hero.jpg a galerie-1 až 8.jpg.
