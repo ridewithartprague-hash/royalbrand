@@ -153,6 +153,9 @@ html.lock{overflow:hidden}
 .win{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr) minmax(0,.6fr);gap:24px;padding:28px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .win h3{font-size:clamp(26px,3vw,38px)}
 .win p{margin:0;color:var(--soft)}
+.win small{display:block;margin-top:8px;font-size:13.5px;color:var(--soft)}
+.win ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;color:var(--soft);font-size:15.5px}
+.win li{padding-left:18px;position:relative}.win li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:1px;background:var(--tan)}
 .win span{text-align:right;font-family:"Bodoni Moda",serif;font-style:italic;color:var(--tan);font-size:18px}
 
 /* galerie */
@@ -331,6 +334,7 @@ footer a{color:#c9b9a7;text-decoration:none}footer a:hover{color:var(--tan2)}
  <div class="wrap">
   <div class="head"><div><p class="kick rv">Úspěchy</p><h2 class="rv">V kruhu, na parkuru<br>i <em>na trati</em></h2></div></div>
   <div class="wins" id="wins"></div>
+  <p class="rv" style="margin-top:22px;font-size:13.5px;color:var(--soft)">Klubové tituly a výsledky zkoušek podle přehledů <a href="https://www.beagleclub.cz">Beagle Clubu ČR</a>.</p>
  </div>
 </section>
 
@@ -379,11 +383,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const slug=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-");
 const pic=(a,b,f)=>`<div class="pic"><span class="no">${esc(a)}</span><svg viewBox="0 0 64 64"><use href="#paw"/></svg><span class="tag">${esc(b)}</span>${f?`<img src="foto/${f}.jpg" alt="${esc(a)}" loading="lazy" onerror="this.remove()">`:""}</div>`;
 const dogs=[
- {call:"Brandy",name:"ICh. Brandy Tergy",text:"Zakladatelka naší stanice. Pohodářka, která celou smečku naučila, co znamená být bígl.",spec:[["Role","zakladatelka chovu"],["Zdraví","MLS · NCCD · FVII · IGS N/N"],["Tituly","Interšampion, Grand šampion CZ/SK"]]},
+ {call:"Brandy",name:"ICh. Brandy Tergy",text:"Zakladatelka naší stanice. Pohodářka, která celou smečku naučila, co znamená být bígl.",spec:[["Role","zakladatelka chovu"],["Zdraví","MLS · NCCD · FVII · IGS N/N"],["Tituly","Interšampion, Grand šampion CZ/SK, Klubový šampion"]]},
  {call:"Calvin",name:"Bombay Sapphire Tergy",text:"Mazel s neskutečným nosem. Na parkuru agility běhá jako koník a ve dogdancingu dosáhl až na mistra.",spec:[["Narozen","2. 1. 2012"],["Výška","41 cm · tricolor"],["Tituly","Aktivní šampion BC ČR"]]},
- {call:"Ferda",name:"JCh. Fernet Stock Tergyan",text:"Přišel do rodiny neplánovaně v roce 2015 a hned si nás všechny získal. Je otcem našeho vrhu A.",spec:[["Role","otec vrhu A"],["Zdraví","MLS · NCCD · FVII · IGS N/N"],["Tituly","Český junior šampion, CACIB"]]},
- {call:"Roxy",name:"Absolut Vanilia Royal Brand",text:"Naše vlastní odchovaná divoženka a běžkyně. Na canicrossové trati je ve svém živlu.",spec:[["Narozena","22. 3. 2017 · vrh A"],["Role","matka vrhů B a C"],["Zkoušky","DwD1 · MD1 · F1"]]},
- {call:"Elsa",name:"jméno doplníme",text:"Zůstala s námi doma. Mladá hvězda, kterou můžete vidět i v reklamě pro Spokojeného psa.",spec:[["Původ","odchov Royal Brand"],["Disciplína","výstavy, dogdancing"],["Zdraví","doplníme"]]},
+ {call:"Ferda",name:"JCh. Fernet Stock Tergyan",text:"Přišel do rodiny neplánovaně v roce 2015 a hned si nás všechny získal. Je otcem našeho vrhu A.",spec:[["Role","otec vrhu A"],["Zdraví","MLS · NCCD · FVII · IGS N/N"],["Tituly","Klubový šampion, Český junior šampion, CACIB"]]},
+ {call:"Roxy",name:"Absolut Vanilia Royal Brand",text:"Naše vlastní odchovaná divoženka a běžkyně. Na canicrossové trati je ve svém živlu.",spec:[["Narozena","22. 3. 2017 · vrh A"],["Role","matka vrhů B a C"],["Zkoušky","DwD1 · MD1 · F1"],["Tituly","Klubový šampion"]]},
+ {call:"Elsa",name:"Bright Queen Elsa Royal Brand",text:"Zůstala s námi doma. Mladá hvězda, kterou můžete vidět i v reklamě pro Spokojeného psa.",spec:[["Původ","odchov Royal Brand"],["Disciplína","výstavy, dogdancing, barvářská práce"],["Tituly","Český šampion práce, Klubový šampion"],["Zdraví","doplníme"]]},
  {call:"Místo pro další",name:"Doplníme podle smečky",text:"Sem patří další členové smečky, nebo sekce Vzpomínáme pro psy, kteří už nejsou s námi.",spec:[["Stav","čeká na údaje"]]}
 ];
 document.getElementById("dogs").innerHTML=dogs.map(d=>`<article class="dog rv">${pic(d.call,"Fotografie bude doplněna",slug(d.call))}<div class="in"><span class="call">${esc(d.call)}</span><h3>${esc(d.name)}</h3><p>${esc(d.text)}</p><dl class="spec">${d.spec.map(s=>`<div><dt>${esc(s[0])}</dt><dd>${esc(s[1])}</dd></div>`).join("")}</dl></div></article>`).join("");
@@ -403,13 +407,17 @@ tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b
 show("A");
 
 const W=[
- ["Brandy","Interšampion · Český, Slovenský a Polský šampion · Grand šampion CZ/SK · Šampion Bosny a Hercegoviny · národní vítěz","Výstavy"],
- ["Brandy & Calvin","Oba získali titul Master of Dogdancing 1 a absolvovali zkoušky F1, DwD, MD, HtM i agility MA2","Dogdancing"],
- ["Ferda","Český junior šampion, CACIB a I. cena na klubových barvářských zkouškách honičů","Výstavy · práce"],
- ["Roxy","Zkoušky DwD1, MD1 a F1, vytrvalostní zkouška a umístění na canicrossu a v dogbiatlonu","Sport"],
- ["Berry","Šampion z našeho vrhu A, dnes otec štěňat v dalších chovatelských stanicích","Odchov"]
+ ["Brandy","ICh. Brandy Tergy",["Interšampion","Český, Slovenský a Polský šampion","Grand šampion CZ/SK","Šampion Bosny a Hercegoviny, národní vítěz","Klubový šampion BC ČR (2014)","Aktivní šampion BC ČR","Master of Dogdancing 1","dogdancing HTM1, HTM2, MD1","agility MA1, MA2","BZH s res. CACT","účastnice MR bíglů v agility, beagletrekking"],"Výstavy · sport"],
+ ["Calvin","Bombay Sapphire Tergy",["Aktivní šampion BC ČR","Master of Dogdancing 1","dogdancing HTM1, MD1, F1, DWD1, DWD2","agility MA1, MA2","BZH II. cena","účastník MR bíglů v agility","dogracingová licence, coursing, beagletrekking"],"Dogdancing · sport"],
+ ["Ferda","JCh. Fernet Stock Tergyan",["Klubový šampion BC ČR (2018)","Český junior šampion, CACIB","I. cena na klubových barvářských zkouškách honičů"],"Výstavy · práce"],
+ ["Roxy","Absolut Vanilia Royal Brand",["Klubový šampion BC ČR (2024)","zkoušky DwD1, MD1 a F1","vytrvalostní zkouška, umístění na canicrossu a v dogbiatlonu"],"Výstavy · sport"],
+ ["Elsa","Bright Queen Elsa Royal Brand",["Český šampion práce (2023)","Klubový šampion BC ČR (2024)","Aktivní šampion BC ČR","BZH Švábenice 2023: I. cena, CACT, Klubový vítěz","BZ Sulejovice 2024: I. cena, CACT","Top výstavní bígl roku: 4. místo 2023, 3. místo 2024","Speciální výstava Kestřany 2025: BOS","Šampionát plemen v mushingu 2024: 1. místo bíglů v canicrossu i bikejöringu"],"Výstavy · práce · sport"],
+ ["Krémík","Créme de la Créme Royal Brand",["Klubový šampion BC ČR (2025)","BZH Hlavenec 2024: 1. místo, CACT, Klubový vítěz","BZH Sulejovice 2025: nejlepší souhra","BZH Sulejovice 2026: Klubový vítěz BZH","Šampionát plemen v mushingu 2024: 1. místo bíglů v canicrossu"],"Práce · sport"],
+ ["Berry","Absolut Berry Acai Royal Brand",["šampion z našeho vrhu A, dnes otec štěňat v dalších chovatelských stanicích","Klubová výstava Praha 2025: BOS","Speciální výstava Kestřany 2025: nejlepší veterán (BOV)","Klubová výstava Praha-Letňany 2026: BOS"],"Výstavy · odchov"],
+ ["Beauty with Heartie","Beauty with Heartie Royal Brand",["Klubový šampion BC ČR (2025)","Top výstavní bígl roku 2025: 9. místo"],"Výstavy · odchov"],
+ ["Sůša","Cookie Princess Royal Brand",["Šampionát plemen v mushingu 2024: 1. místo bíglů v canicrossu (CCW14)"],"Sport · odchov"]
 ];
-document.getElementById("wins").innerHTML=W.map(w=>`<div class="win rv"><h3>${esc(w[0])}</h3><p>${esc(w[1])}</p><span>${esc(w[2])}</span></div>`).join("");
+document.getElementById("wins").innerHTML=W.map(w=>`<div class="win rv"><div><h3>${esc(w[0])}</h3><small>${esc(w[1])}</small></div><ul>${w[2].map(i=>`<li>${esc(i)}</li>`).join("")}</ul><span>${esc(w[3])}</span></div>`).join("");
 
 const G=["Brandy a Calvin","Vrh C v 6 týdnech","Roxy na canicrossu","Výstavní kruh","Dogdancing","Procházka smečky","Elsa","Vrh A – první dny"];
 const gal=document.getElementById("gal");
@@ -419,7 +427,7 @@ document.getElementById("pv").addEventListener("click",()=>step(-1));
 document.getElementById("nx").addEventListener("click",()=>step(1));
 gal.addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
 
-const M=["Interšampion","Master of Dogdancing","Aktivní šampion Beagle Clubu ČR","Grand šampion","Národní vítěz","Klubový šampion","Agility MA2","Canicross"];
+const M=["Interšampion","Master of Dogdancing","Aktivní šampion Beagle Clubu ČR","Grand šampion","Národní vítěz","Klubový šampion","Český šampion práce","Klubový vítěz BZH","Agility MA2","Canicross"];
 document.getElementById("mq").innerHTML=[...M,...M].map(m=>`<span>${esc(m)}</span>`).join("");
 
 const lau=document.getElementById("lau");let s="";
