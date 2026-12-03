@@ -97,6 +97,24 @@ html.ck #gate{display:none}
 html.lock{overflow:hidden}
 @media(prefers-reduced-motion:reduce){#gate,#gate .g-logo,#gate .g-ck{transition:none}}
 
+/* profil psa */
+.plink{all:unset;cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:text-decoration-color .3s,color .3s}
+.plink:hover,.plink:focus-visible{text-decoration-color:var(--tan);color:var(--tan2)}.plink:focus-visible{outline:2px solid var(--tan);outline-offset:3px}
+.pup{cursor:pointer;transition:background .3s}.pup:hover{background:rgba(255,255,255,.09)}
+.kid{cursor:pointer;transition:transform .4s,box-shadow .4s}.kid:hover{transform:translateY(-4px);box-shadow:0 20px 40px -24px rgba(26,19,16,.4)}
+.more{margin-top:16px;align-self:flex-start;font-size:13.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--tan);background:none;border:0;padding:0;cursor:pointer}.more:hover{text-decoration:underline;text-underline-offset:4px}
+.pd{position:fixed;inset:0;z-index:90;background:rgba(18,13,11,.72);backdrop-filter:blur(6px);display:grid;place-items:center;padding:4vh 4vw;opacity:0;transition:opacity .35s}
+.pd[hidden]{display:none}.pd.on{opacity:1}
+.pd-box{position:relative;color-scheme:light;background:var(--ivory2);color:var(--ink);width:min(1040px,100%);max-height:92vh;overflow:auto;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);transform:translateY(30px);transition:transform .45s cubic-bezier(.2,.65,.25,1);overscroll-behavior:contain}
+.pd.on .pd-box{transform:none}
+.pd-box .pic{min-height:100%;aspect-ratio:auto}
+.pd-c{padding:clamp(26px,4vw,48px)}.pd-c h2{font-size:clamp(30px,3.6vw,46px);margin:4px 0 14px}.pd-c>p{color:var(--soft)}
+.pd-x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+.pd-c .spec{margin-top:18px}.pd-c h4{font-family:"Bodoni Moda",serif;font-weight:400;font-size:22px;margin:26px 0 8px;color:var(--tan)}
+.pd-c ul.hl{margin:0;padding:0;list-style:none;display:grid;gap:6px;color:var(--soft)}.pd-c ul.hl li{padding-left:18px;position:relative}.pd-c ul.hl li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:1px;background:var(--tan)}
+.pd-c .fam{display:flex;flex-wrap:wrap;gap:8px}.pd-c .fam .plink{border:1px solid var(--line);padding:6px 12px;font-size:14px;text-decoration:none}.pd-c .fam .plink:hover{border-color:var(--tan)}
+.pd-c .tl{margin-top:26px}.pd-c .tl li{grid-template-columns:96px minmax(0,1fr)}.pd-c .tl li b{grid-column:2}
+@media(max-width:820px){.pd{padding:0}.pd-box{display:block;max-height:100vh;height:100%}.pd-box .pic{aspect-ratio:4/3;min-height:0}}
 /* marquee */
 .mq{background:var(--tan);color:var(--choc);overflow:hidden;padding:18px 0;white-space:nowrap}
 .mq-in{display:inline-flex;gap:48px;animation:mq 38s linear infinite;font-family:"Bodoni Moda",serif;font-size:clamp(20px,2.2vw,28px);font-style:italic}
@@ -363,11 +381,14 @@ footer a{color:#c9b9a7;text-decoration:none}footer a:hover{color:var(--tan2)}
  <span><a href="#" id="ckset">Nastavení cookies</a> · © <span id="y"></span> Royal Brand</span>
 </div></footer>
 
+<div class="pd" id="pd" hidden role="dialog" aria-modal="true" aria-labelledby="pd-t"><div class="pd-box"><button class="pd-x" id="pdx" aria-label="Zavřít">×</button><div id="pdin" style="display:contents"></div></div></div>
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slug=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-");
 const pic=(a,b,f)=>`<div class="pic"><span class="no">${esc(a)}</span><svg viewBox="0 0 64 64"><use href="#paw"/></svg><span class="tag">${esc(b)}</span>${f?`<img src="foto/${f}.jpg" alt="${esc(a)}" loading="lazy" onerror="this.remove()">`:""}</div>`;
+const strip=n=>n.replace(/^(ICh|JCh|Ch)\. /,"");
+const NAMES={};const key=n=>NAMES[strip(n)];const pl=n=>{const k=key(n);return k?`<button class="plink" data-p="${k}">${esc(n)}</button>`:esc(n)};
 const dogs=[
  {call:"Calvin",name:"Bombay Sapphire Tergy",text:"Mazel s neskutečným nosem. Na parkuru agility běhá jako koník a ve dogdancingu dosáhl až na mistra.",spec:[["Narozen","2. 1. 2012"],["Výška","41 cm · tricolor"],["Tituly","Aktivní šampion BC ČR"]]},
  {call:"Ferda",name:"ICh. Fernet Stock Tergyan",text:"Přišel do rodiny neplánovaně v roce 2015 a hned si nás všechny získal. Je otcem našeho vrhu A.",spec:[["Role","otec vrhu A"],["Zdraví","MLS · NCCD · FVII · IGS N/N"],["Tituly","Interšampion, Klubový šampion, Český junior šampion"]]},
@@ -377,7 +398,7 @@ const dogs=[
  {call:"Mia",name:"Bohemia od Tůmova Mlýna",text:"Jediná nebíglí členka smečky. Německá krátkosrstá ohařka, se kterou žijeme doma spolu s našimi bígly.",spec:[["Plemeno","německý krátkosrstý ohař (NKO)"],["Narozena","30. 10. 2020"],["Otec","Columbo od Jizerského splavu"],["Matka","Bluss od Spikalských lif"]]},
  {call:"Brandy",name:"ICh. Brandy Tergy",mem:1,text:"Zakladatelka naší stanice. Pohodářka, která celou smečku naučila, co znamená být bígl. Už není mezi námi, ale v našich srdcích zůstává navždy.",spec:[["Role","zakladatelka chovu"],["Zdraví","MLS · NCCD · FVII · IGS N/N"],["Tituly","Interšampion, Grand šampion CZ/SK, Klubový šampion"]]}
 ];
-document.getElementById("dogs").innerHTML=dogs.map(d=>`<article class="dog rv">${pic(d.call,"Fotografie bude doplněna",slug(d.call))}<div class="in"><span class="call">${esc(d.call)}${d.mem?" · in memoriam":""}</span><h3>${esc(d.name)}</h3><p>${esc(d.text)}</p><dl class="spec">${d.spec.map(s=>`<div><dt>${esc(s[0])}</dt><dd>${esc(s[1])}</dd></div>`).join("")}</dl></div></article>`).join("");
+document.getElementById("dogs").innerHTML=dogs.map(d=>`<article class="dog rv">${pic(d.call,"Fotografie bude doplněna",slug(d.call))}<div class="in"><span class="call">${esc(d.call)}${d.mem?" · in memoriam":""}</span><h3>${esc(d.name)}</h3><p>${esc(d.text)}</p><dl class="spec">${d.spec.map(s=>`<div><dt>${esc(s[0])}</dt><dd>${esc(s[1])}</dd></div>`).join("")}</dl><button class="more" data-p="${slug(d.call)}">Více o psovi →</button></div></article>`).join("");
 const K=[
  ["Béda","Absolut Cherrykran Royal Brand","vrh A · 2017",""],
  ["Berry","Absolut Berry Acai Royal Brand","vrh A · 2017","Šampion, Klubový vítěz veteránů 2025"],
@@ -391,7 +412,7 @@ const K=[
  ["Bailey","Cotton Candy Royal Brand","vrh C · 2023",""],
  ["Karamelka","Caramel Queen Royal Brand","vrh C · 2023 · dnes v chovatelské stanici","CAC – MVP České Budějovice 2025",["Bee Maybe","https://beemaybe.com/"]]
 ];
-document.getElementById("kids").innerHTML=K.map(k=>`<div class="kid rv"><span class="call">${esc(k[0])}</span><b>${esc(k[1])}</b><small>${esc(k[2])}${k[4]&&!k[3].includes("stanici")?` <a href="${k[4][1]}" target="_blank" rel="noopener">${esc(k[4][0])}</a>`:""}</small>${k[3]?`<p>${esc(k[3])}${k[4]&&k[3].includes("stanici")?` <a href="${k[4][1]}" target="_blank" rel="noopener">${esc(k[4][0])}</a>`:""}</p>`:""}</div>`).join("");
+document.getElementById("kids").innerHTML=K.map(k=>`<div class="kid rv" data-p="${slug(k[0])}" tabindex="0" role="button" aria-label="${esc(k[0])} – více"><span class="call">${esc(k[0])}</span><b>${esc(k[1])}</b><small>${esc(k[2])}${k[4]&&!k[3].includes("stanici")?` <a href="${k[4][1]}" target="_blank" rel="noopener">${esc(k[4][0])}</a>`:""}</small>${k[3]?`<p>${esc(k[3])}${k[4]&&k[3].includes("stanici")?` <a href="${k[4][1]}" target="_blank" rel="noopener">${esc(k[4][0])}</a>`:""}</p>`:""}</div>`).join("");
 
 const L={
  A:{sire:["Otec","ICh. Fernet Stock Tergyan"],dam:["Matka","ICh. Brandy Tergy"],meta:"Narozen 22. 3. 2017 · 3 pejsci a 2 fenky",pups:[["Absolut Cherrykran Royal Brand","Béda"],["Absolut Berry Acai Royal Brand","Berry"],["Absolut Wild Tea Royal Brand","Rokýsek"],["Absolut Ruby Red Royal Brand","Ruby"],["Ch. Absolut Vanilia Royal Brand","Roxy"]]},
@@ -403,7 +424,7 @@ const tabs=document.getElementById("tabs"),box=document.getElementById("litter")
 tabs.innerHTML=Object.keys(L).map((k,i)=>`<button role="tab" id="t${k}" aria-selected="${i===0}" data-k="${k}">${k==="D"?"Plánovaný vrh":"Vrh "+k}</button>`).join("");
 const show=k=>{const l=L[k];
  for(const b of tabs.children)b.setAttribute("aria-selected",b.dataset.k===k);
- box.innerHTML=`<div class="ped"><div class="pp">${[l.sire,l.dam].map(p=>`<div class="pnode"><small>${esc(p[0])}</small><b>${esc(p[1])}</b></div>`).join("")}</div><div class="link"><svg viewBox="0 0 80 200" preserveAspectRatio="none"><path d="M0 55H40V145H0M40 100H80" fill="none" stroke="#c98a4b" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg></div><div class="vlink" aria-hidden="true"><i></i></div><div class="pups">${l.pups.map(p=>`<div class="pup"><span>${esc(p[0])}</span><i>${esc(p[1])}</i></div>`).join("")}</div></div><p class="lmeta">${esc(l.meta)}</p>`;};
+ box.innerHTML=`<div class="ped"><div class="pp">${[l.sire,l.dam].map(p=>`<div class="pnode"><small>${esc(p[0])}</small><b>${pl(p[1])}</b></div>`).join("")}</div><div class="link"><svg viewBox="0 0 80 200" preserveAspectRatio="none"><path d="M0 55H40V145H0M40 100H80" fill="none" stroke="#c98a4b" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg></div><div class="vlink" aria-hidden="true"><i></i></div><div class="pups">${l.pups.map(p=>{const k=key(p[0]);return `<div class="pup"${k?` data-p="${k}"`:""}><span>${k?`<button class="plink" data-p="${k}">${esc(p[0])}</button>`:esc(p[0])}</span><i>${esc(p[1])}</i></div>`}).join("")}</div></div><p class="lmeta">${esc(l.meta)}</p>`;};
 tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.k)});
 show("A");
 
@@ -424,6 +445,32 @@ const R={"brandy":[["26. 1. 2013","Klubová výstava BC ČR, Praha-Koloděje","V
 const yrs=l=>{const g={};l.forEach(x=>{const y=x[0].slice(-4);(g[y]=g[y]||[]).push(x)});return Object.keys(g).map(y=>`<h4>${y}</h4><ol>${g[y].map(x=>`<li><time>${esc(x[0])}</time><span>${esc(x[1])}</span><b>${esc(x[2])}</b></li>`).join("")}</ol>`).join("")};
 document.getElementById("wins").innerHTML=W.map(w=>{const r=R[w[0]]||[];return `<div class="win rv"><div><h3>${esc(w[1])}</h3><small>${esc(w[2])}</small></div><ul>${w[3].map(i=>`<li>${esc(i)}</li>`).join("")}</ul><span>${esc(w[4])}</span>${r.length?`<details class="tl"><summary>Všechny výsledky chronologicky <em>(${r.length})</em></summary>${yrs(r)}</details>`:""}</div>`}).join("");
 
+// --- profily psů ---
+const EXT={alikiss:{call:"Alikiss",name:"Jumble Rumble Alikiss",spec:[["Role","otec našeho vrhu B"]],text:"Krycí pes z jiné chovatelské stanice."},"pif-paf":{call:"Pif Paf",name:"Pif Paf Tergyan",spec:[["Role","otec našeho vrhu C"]],text:"Krycí pes z chovatelské stanice Tergyan."}};
+const P={};
+dogs.forEach(d=>{P[slug(d.call)]={call:d.call,name:d.name,text:d.text,spec:d.spec,mem:d.mem,home:d.call!=="Brandy"}});
+K.forEach(k=>{const id=slug(k[0]);P[id]={call:k[0],name:k[1],spec:[["Vrh",k[2].replace(" · dnes v chovatelské stanici","")]],text:"",note:k[3],link:k[4],away:1}});
+Object.assign(P,EXT);
+Object.entries(P).forEach(([k,v])=>{NAMES[strip(v.name)]=k});
+Object.entries(L).forEach(([lk,l])=>{if(lk==="D")return;const m=l.meta.match(/\d+\. \d+\. \d{4}/);l.pups.forEach(p=>{const k=key(p[0]);if(k){P[k].lit=lk;P[k].born=m&&m[0]}});[l.sire[1],l.dam[1]].forEach(n=>{const k=key(n);if(k)(P[k].par=P[k].par||[]).push(lk)})});
+show([...tabs.children].find(b=>b.getAttribute("aria-selected")==="true").dataset.k);
+const WH={};W.forEach(w=>WH[w[0]]=w[3]);
+const prof=k=>{const d=P[k];if(!d)return"";const l=d.lit&&L[d.lit];const r=R[k]||[];
+ const spec=[...d.spec];if(d.born&&!spec.some(x=>/Narozen/.test(x[0])))spec.unshift(["Datum narození",d.born]);
+ return `${pic(d.call,"Fotografie bude doplněna",k)}<div class="pd-c"><span class="call">${esc(d.call)}${d.mem?" · in memoriam":""}</span><h2 id="pd-t">${esc(d.name)}</h2>${d.text?`<p>${esc(d.text)}</p>`:`<p>Podrobnější popis doplníme.</p>`}${d.note||d.link?`<p>${esc(d.note||"")}${d.link?` <a href="${d.link[1]}" target="_blank" rel="noopener">${esc(d.link[0])}</a>`:""}</p>`:""}<dl class="spec">${spec.map(x=>`<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join("")}</dl>
+ ${l?`<h4>Rodiče · vrh ${d.lit}</h4><div class="fam">${pl(l.sire[1])}${pl(l.dam[1])}</div><h4>Sourozenci</h4><div class="fam">${l.pups.filter(p=>key(p[0])!==k).map(p=>pl(p[0])).join("")}</div>`:""}
+ ${d.par?`<h4>Potomci</h4><div class="fam">${d.par.flatMap(lk=>L[lk].pups.map(p=>pl(p[0]))).join("")}</div>`:""}
+ ${WH[k]?`<h4>Tituly a úspěchy</h4><ul class="hl">${WH[k].map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`:""}
+ ${r.length?`<details class="tl"><summary>Všechny výsledky chronologicky <em>(${r.length})</em></summary>${yrs(r)}</details>`:""}</div>`};
+const pd=document.getElementById("pd"),pdin=document.getElementById("pdin");let pdPushed=false,pdFrom=null;
+const pdOpen=k=>{if(!P[k])return;pdin.innerHTML=prof(k);pd.hidden=false;pd.querySelector(".pd-box").scrollTop=0;root.classList.add("lock");requestAnimationFrame(()=>pd.classList.add("on"));document.getElementById("pdx").focus({preventScroll:true})};
+const pdClose=()=>{pd.classList.remove("on");root.classList.remove("lock");setTimeout(()=>{pd.hidden=true;pdin.innerHTML=""},300);if(pdFrom)pdFrom.focus({preventScroll:true})};
+const fromHash=()=>{const m=location.hash.match(/^#pes-(.+)$/);if(m)pdOpen(decodeURIComponent(m[1]));else if(!pd.hidden)pdClose()};
+document.addEventListener("click",e=>{const t=e.target.closest("[data-p]");if(!t||e.target.closest("a"))return;e.preventDefault();if(pd.hidden)pdFrom=t;const h="#pes-"+t.dataset.p;if(location.hash===h)return;if(!pd.hidden)history.replaceState(null,"",h);else{history.pushState(null,"",h);pdPushed=true}fromHash()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pd.hidden)closeP();if((e.key==="Enter"||e.key===" ")&&e.target.matches(".kid[data-p]")){e.preventDefault();e.target.click()}});
+const closeP=()=>{if(pdPushed){pdPushed=false;history.back()}else{history.replaceState(null,"",location.pathname+location.search);pdClose()}};
+document.getElementById("pdx").addEventListener("click",closeP);pd.addEventListener("click",e=>{if(e.target===pd)closeP()});
+addEventListener("hashchange",fromHash);addEventListener("popstate",()=>{pdPushed=false;fromHash()});
 const G=["Brandy a Calvin","Vrh C v 6 týdnech","Roxy na canicrossu","Výstavní kruh","Dogdancing","Procházka smečky","Elsa","Vrh A – první dny"];
 const gal=document.getElementById("gal");
 gal.innerHTML=G.map((t,i)=>`<figure>${pic(String(i+1).padStart(2,"0"),"Fotografie bude doplněna","galerie-"+(i+1))}<figcaption>${esc(t)}</figcaption></figure>`).join("");
@@ -447,6 +494,7 @@ const gateOn=!root.classList.contains("ck");if(gateOn)openGate();revealAll(!gate
 gate.addEventListener("click",e=>{const b=e.target.closest("button[data-c]");if(!b)return;try{localStorage.setItem("rb-cookies",b.dataset.c)}catch(_){}gate.classList.add("out");root.classList.remove("lock");setTimeout(()=>revealAll(1),450);setTimeout(()=>root.classList.add("ck"),1600)});
 document.getElementById("ckset").addEventListener("click",e=>{e.preventDefault();openGate()});
 document.getElementById("y").textContent=new Date().getFullYear();
+fromHash();
 document.getElementById("f").addEventListener("submit",e=>{e.preventDefault();const n=document.getElementById("fn").value.trim(),m=document.getElementById("fe").value.trim(),ok=document.getElementById("ok");ok.textContent=(!n||!/^\S+@\S+\.\S+$/.test(m))?"Vyplňte prosím jméno a platný e-mail.":"Odesílání zapojíme při spuštění webu. Zatím pište na info@royalbrand.cz."});
 }
 </script>
