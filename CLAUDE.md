@@ -1,6 +1,7 @@
 # Royal Brand – web chovatelské stanice bíglů
 
 > Otevřené otázky a chybějící údaje jsou v `DOPLNIT.md`. Na začátku práce je chovatelce připomeň.
+> Doma žijí: Calvin, Ferda, Roxy, Elsa, Krémík a Mia (NKO). Brandy zemřela (na webu „in memoriam“). Ostatní psi z vrhů A–C žijí jinde.
 
 - Statický web: vše je v `public/index.html` (HTML + CSS + JS v jednom souboru), fotky v `public/foto/`.
 - Nasazení: Cloudflare Workers Builds. Každý push do větve `main` se automaticky nasadí na royalbrand.cz.

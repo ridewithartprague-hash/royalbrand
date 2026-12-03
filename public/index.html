@@ -285,7 +285,7 @@ footer a{color:#c9b9a7;text-decoration:none}footer a:hover{color:var(--tan2)}
 
 <section class="band" id="psi" data-lt>
  <div class="wrap">
-  <div class="head"><div><p class="kick rv">Smečka</p><h2 class="rv">Kdo s námi <em>žije doma</em></h2></div><p class="lead rv" style="max-width:40ch;margin:0">Každý má svůj příběh, svou povahu a disciplínu, ve které je nejšťastnější.</p></div>
+  <div class="head"><div><p class="kick rv">Smečka</p><h2 class="rv">Naše <em>smečka</em></h2></div><p class="lead rv" style="max-width:40ch;margin:0">Calvin, Ferda, Roxy, Elsa, Krémík a Mia žijí s námi doma. A vzpomínáme na Brandy, se kterou to všechno začalo.</p></div>
   <div class="dogs" id="dogs"></div>
  </div>
 </section>
@@ -362,15 +362,15 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const slug=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-");
 const pic=(a,b,f)=>`<div class="pic"><span class="no">${esc(a)}</span><svg viewBox="0 0 64 64"><use href="#paw"/></svg><span class="tag">${esc(b)}</span>${f?`<img src="foto/${f}.jpg" alt="${esc(a)}" loading="lazy" onerror="this.remove()">`:""}</div>`;
 const dogs=[
- {call:"Brandy",name:"ICh. Brandy Tergy",text:"Zakladatelka naší stanice. Pohodářka, která celou smečku naučila, co znamená být bígl.",spec:[["Role","zakladatelka chovu"],["Zdraví","MLS · NCCD · FVII · IGS N/N"],["Tituly","Interšampion, Grand šampion CZ/SK, Klubový šampion"]]},
  {call:"Calvin",name:"Bombay Sapphire Tergy",text:"Mazel s neskutečným nosem. Na parkuru agility běhá jako koník a ve dogdancingu dosáhl až na mistra.",spec:[["Narozen","2. 1. 2012"],["Výška","41 cm · tricolor"],["Tituly","Aktivní šampion BC ČR"]]},
  {call:"Ferda",name:"ICh. Fernet Stock Tergyan",text:"Přišel do rodiny neplánovaně v roce 2015 a hned si nás všechny získal. Je otcem našeho vrhu A.",spec:[["Role","otec vrhu A"],["Zdraví","MLS · NCCD · FVII · IGS N/N"],["Tituly","Interšampion, Klubový šampion, Český junior šampion"]]},
  {call:"Roxy",name:"Ch. Absolut Vanilia Royal Brand",text:"Naše vlastní odchovaná divoženka a běžkyně. Na canicrossové trati je ve svém živlu.",spec:[["Narozena","22. 3. 2017 · vrh A"],["Role","matka vrhů B a C"],["Zkoušky","DwD1 · MD1 · F1"],["Tituly","Klubový šampion"]]},
  {call:"Elsa",name:"ICh. Bright Queen Elsa Royal Brand",text:"Zůstala s námi doma. Mladá hvězda, kterou můžete vidět i v reklamě pro Spokojeného psa.",spec:[["Původ","odchov Royal Brand"],["Disciplína","výstavy, dogdancing, barvářská práce"],["Tituly","Interšampion, Český šampion práce, Klubový šampion"],["Zdraví","doplníme"]]},
  {call:"Krémík",name:"ICh. Créme de la Créme Royal Brand",text:"Z našeho „levandulového“ vrhu C. Zůstal s námi doma a nejšťastnější je na stopě, ať barvářské, nebo canicrossové.",spec:[["Původ","odchov Royal Brand · vrh C"],["Tituly","Interšampion, Klubový šampion, Klubový vítěz BZH"],["Disciplína","barvářské zkoušky, canicross"]]},
- {call:"Mia",name:"Bohemia od Tůmova Mlýna",text:"Jediná nebíglí členka smečky. Německá krátkosrstá ohařka, se kterou žijeme doma spolu s našimi bígly.",spec:[["Plemeno","německý krátkosrstý ohař (NKO)"],["Narozena","30. 10. 2020"],["Otec","Columbo od Jizerského splavu"],["Matka","Bluss od Spikalských lif"]]}
+ {call:"Mia",name:"Bohemia od Tůmova Mlýna",text:"Jediná nebíglí členka smečky. Německá krátkosrstá ohařka, se kterou žijeme doma spolu s našimi bígly.",spec:[["Plemeno","německý krátkosrstý ohař (NKO)"],["Narozena","30. 10. 2020"],["Otec","Columbo od Jizerského splavu"],["Matka","Bluss od Spikalských lif"]]},
+ {call:"Brandy",name:"ICh. Brandy Tergy",mem:1,text:"Zakladatelka naší stanice. Pohodářka, která celou smečku naučila, co znamená být bígl. Už není mezi námi, ale v našich srdcích zůstává navždy.",spec:[["Role","zakladatelka chovu"],["Zdraví","MLS · NCCD · FVII · IGS N/N"],["Tituly","Interšampion, Grand šampion CZ/SK, Klubový šampion"]]}
 ];
-document.getElementById("dogs").innerHTML=dogs.map(d=>`<article class="dog rv">${pic(d.call,"Fotografie bude doplněna",slug(d.call))}<div class="in"><span class="call">${esc(d.call)}</span><h3>${esc(d.name)}</h3><p>${esc(d.text)}</p><dl class="spec">${d.spec.map(s=>`<div><dt>${esc(s[0])}</dt><dd>${esc(s[1])}</dd></div>`).join("")}</dl></div></article>`).join("");
+document.getElementById("dogs").innerHTML=dogs.map(d=>`<article class="dog rv">${pic(d.call,"Fotografie bude doplněna",slug(d.call))}<div class="in"><span class="call">${esc(d.call)}${d.mem?" · in memoriam":""}</span><h3>${esc(d.name)}</h3><p>${esc(d.text)}</p><dl class="spec">${d.spec.map(s=>`<div><dt>${esc(s[0])}</dt><dd>${esc(s[1])}</dd></div>`).join("")}</dl></div></article>`).join("");
 
 const L={
  A:{sire:["Otec","ICh. Fernet Stock Tergyan"],dam:["Matka","ICh. Brandy Tergy"],meta:"Narozen 22. 3. 2017 · 3 pejsci a 2 fenky",pups:[["Absolut Cherrykran Royal Brand","Béda"],["Absolut Berry Acai Royal Brand","Berry"],["Absolut Wild Tea Royal Brand","Rokýsek"],["Absolut Ruby Red Royal Brand","Ruby"],["Ch. Absolut Vanilia Royal Brand","Roxy"]]},
