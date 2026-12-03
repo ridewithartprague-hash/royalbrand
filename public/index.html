@@ -232,7 +232,7 @@ footer a{color:#c9b9a7;text-decoration:none}footer a:hover{color:var(--tan2)}
 
 <header id="hd"><div class="bar">Připravujeme další vrh, <a href="#kontakt">rezervace štěňátek jsou otevřené</a></div><div class="nav">
  <a class="logo" href="#uvod" aria-label="Royal Brand – úvod"><img src="img/logo-stit.png" width="140" height="179" alt=""><span>Royal Brand</span></a>
- <nav aria-label="Hlavní menu"><a href="#o-nas">O nás</a><a href="#psi">Naši bíglové</a><a href="#vrhy">Vrhy</a><a href="#uspechy">Úspěchy</a><a href="#galerie">Galerie</a><a class="cta" href="#kontakt">Kontakt</a></nav>
+ <nav aria-label="Hlavní menu"><a href="#o-nas">O nás</a><a href="#psi">Naše smečka</a><a href="#vrhy">Vrhy</a><a href="#uspechy">Úspěchy</a><a href="#galerie">Galerie</a><a class="cta" href="#kontakt">Kontakt</a></nav>
 </div></header>
 
 <main>
@@ -285,7 +285,7 @@ footer a{color:#c9b9a7;text-decoration:none}footer a:hover{color:var(--tan2)}
 
 <section class="band" id="psi" data-lt>
  <div class="wrap">
-  <div class="head"><div><p class="kick rv">Smečka</p><h2 class="rv">Naši <em>bíglové</em></h2></div><p class="lead rv" style="max-width:40ch;margin:0">Každý má svůj příběh, svou povahu a disciplínu, ve které je nejšťastnější.</p></div>
+  <div class="head"><div><p class="kick rv">Smečka</p><h2 class="rv">Kdo s námi <em>žije doma</em></h2></div><p class="lead rv" style="max-width:40ch;margin:0">Každý má svůj příběh, svou povahu a disciplínu, ve které je nejšťastnější.</p></div>
   <div class="dogs" id="dogs"></div>
  </div>
 </section>
@@ -364,17 +364,18 @@ const pic=(a,b,f)=>`<div class="pic"><span class="no">${esc(a)}</span><svg viewB
 const dogs=[
  {call:"Brandy",name:"ICh. Brandy Tergy",text:"Zakladatelka naší stanice. Pohodářka, která celou smečku naučila, co znamená být bígl.",spec:[["Role","zakladatelka chovu"],["Zdraví","MLS · NCCD · FVII · IGS N/N"],["Tituly","Interšampion, Grand šampion CZ/SK, Klubový šampion"]]},
  {call:"Calvin",name:"Bombay Sapphire Tergy",text:"Mazel s neskutečným nosem. Na parkuru agility běhá jako koník a ve dogdancingu dosáhl až na mistra.",spec:[["Narozen","2. 1. 2012"],["Výška","41 cm · tricolor"],["Tituly","Aktivní šampion BC ČR"]]},
- {call:"Ferda",name:"JCh. Fernet Stock Tergyan",text:"Přišel do rodiny neplánovaně v roce 2015 a hned si nás všechny získal. Je otcem našeho vrhu A.",spec:[["Role","otec vrhu A"],["Zdraví","MLS · NCCD · FVII · IGS N/N"],["Tituly","Klubový šampion, Český junior šampion, CACIB"]]},
- {call:"Roxy",name:"Absolut Vanilia Royal Brand",text:"Naše vlastní odchovaná divoženka a běžkyně. Na canicrossové trati je ve svém živlu.",spec:[["Narozena","22. 3. 2017 · vrh A"],["Role","matka vrhů B a C"],["Zkoušky","DwD1 · MD1 · F1"],["Tituly","Klubový šampion"]]},
- {call:"Elsa",name:"Bright Queen Elsa Royal Brand",text:"Zůstala s námi doma. Mladá hvězda, kterou můžete vidět i v reklamě pro Spokojeného psa.",spec:[["Původ","odchov Royal Brand"],["Disciplína","výstavy, dogdancing, barvářská práce"],["Tituly","Český šampion práce, Klubový šampion"],["Zdraví","doplníme"]]},
- {call:"Krémík",name:"Crème de la Crème Royal Brand",text:"Z našeho „levandulového“ vrhu C. Zůstal s námi doma a nejšťastnější je na stopě, ať barvářské, nebo canicrossové.",spec:[["Původ","odchov Royal Brand · vrh C"],["Tituly","Klubový šampion, Klubový vítěz BZH"],["Disciplína","barvářské zkoušky, canicross"]]}
+ {call:"Ferda",name:"ICh. Fernet Stock Tergyan",text:"Přišel do rodiny neplánovaně v roce 2015 a hned si nás všechny získal. Je otcem našeho vrhu A.",spec:[["Role","otec vrhu A"],["Zdraví","MLS · NCCD · FVII · IGS N/N"],["Tituly","Interšampion, Klubový šampion, Český junior šampion"]]},
+ {call:"Roxy",name:"Ch. Absolut Vanilia Royal Brand",text:"Naše vlastní odchovaná divoženka a běžkyně. Na canicrossové trati je ve svém živlu.",spec:[["Narozena","22. 3. 2017 · vrh A"],["Role","matka vrhů B a C"],["Zkoušky","DwD1 · MD1 · F1"],["Tituly","Klubový šampion"]]},
+ {call:"Elsa",name:"ICh. Bright Queen Royal Brand",text:"Zůstala s námi doma. Mladá hvězda, kterou můžete vidět i v reklamě pro Spokojeného psa.",spec:[["Původ","odchov Royal Brand"],["Disciplína","výstavy, dogdancing, barvářská práce"],["Tituly","Interšampion, Český šampion práce, Klubový šampion"],["Zdraví","doplníme"]]},
+ {call:"Krémík",name:"ICh. Créme de la Créme Royal Brand",text:"Z našeho „levandulového“ vrhu C. Zůstal s námi doma a nejšťastnější je na stopě, ať barvářské, nebo canicrossové.",spec:[["Původ","odchov Royal Brand · vrh C"],["Tituly","Interšampion, Klubový šampion, Klubový vítěz BZH"],["Disciplína","barvářské zkoušky, canicross"]]},
+ {call:"Mia",name:"Bohemia od Tůmova Mlýna",text:"Jediná nebíglí členka smečky. Německá krátkosrstá ohařka, se kterou žijeme doma spolu s našimi bígly.",spec:[["Plemeno","německý krátkosrstý ohař (NKO)"]]}
 ];
 document.getElementById("dogs").innerHTML=dogs.map(d=>`<article class="dog rv">${pic(d.call,"Fotografie bude doplněna",slug(d.call))}<div class="in"><span class="call">${esc(d.call)}</span><h3>${esc(d.name)}</h3><p>${esc(d.text)}</p><dl class="spec">${d.spec.map(s=>`<div><dt>${esc(s[0])}</dt><dd>${esc(s[1])}</dd></div>`).join("")}</dl></div></article>`).join("");
 
 const L={
- A:{sire:["Otec","JCh. Fernet Stock Tergyan"],dam:["Matka","ICh. Brandy Tergy"],meta:"Narozen 22. 3. 2017 · 3 pejsci a 2 fenky",pups:[["Absolut Cherrykran Royal Brand","Béda"],["Absolut Berry Acai Royal Brand","Berry"],["Absolut Wild Tea Royal Brand","Rokýsek"],["Absolut Ruby Red Royal Brand","Ruby"],["Absolut Vanilia Royal Brand","Roxy"]]},
- B:{sire:["Otec","Jumble Rumble Alikiss"],dam:["Matka","Absolut Vanilia Royal Brand"],meta:"Narozen 2020",pups:[["Jména štěňat doplníme","—"]]},
- C:{sire:["Otec","doplníme"],dam:["Matka","Absolut Vanilia Royal Brand"],meta:"Narozen v létě 2022, náš „levandulový“ vrh",pups:[["Crème de la Crème Royal Brand","Krémík"],["Cupcake Diva Royal Brand","Amynka"],["Cashew Cream Royal Brand","Kešu"],["Cookie Princess Royal Brand","Sůša"],["Cotton Candy Royal Brand","Bailey"],["Caramel Queen Royal Brand","Karamelka"]]},
+ A:{sire:["Otec","ICh. Fernet Stock Tergyan"],dam:["Matka","ICh. Brandy Tergy"],meta:"Narozen 22. 3. 2017 · 3 pejsci a 2 fenky",pups:[["Absolut Cherrykran Royal Brand","Béda"],["Absolut Berry Acai Royal Brand","Berry"],["Absolut Wild Tea Royal Brand","Rokýsek"],["Absolut Ruby Red Royal Brand","Ruby"],["Ch. Absolut Vanilia Royal Brand","Roxy"]]},
+ B:{sire:["Otec","Jumble Rumble Alikiss"],dam:["Matka","Ch. Absolut Vanilia Royal Brand"],meta:"Narozen 2020",pups:[["Jména štěňat doplníme","—"]]},
+ C:{sire:["Otec","doplníme"],dam:["Matka","Ch. Absolut Vanilia Royal Brand"],meta:"Narozen v létě 2022, náš „levandulový“ vrh",pups:[["ICh. Créme de la Créme Royal Brand","Krémík"],["Cupcake Diva Royal Brand","Amynka"],["Cashew Cream Royal Brand","Kešu"],["Cookie Princess Royal Brand","Sůša"],["Cotton Candy Royal Brand","Bailey"],["Caramel Queen Royal Brand","Karamelka"]]},
  D:{sire:["Otec","připravujeme"],dam:["Matka","připravujeme"],meta:"Plánovaný vrh. O zájemce se rádi ozveme jako první.",pups:[["Rezervace přes kontaktní formulář","→"]]}
 };
 const tabs=document.getElementById("tabs"),box=document.getElementById("litter");
@@ -388,12 +389,12 @@ show("A");
 const W=[
  ["brandy","Brandy","ICh. Brandy Tergy · nar. 2012",["Interšampion","Český, Slovenský a Polský šampion","Grand šampion CZ/SK","Šampion Bosny a Hercegoviny, národní vítěz","Klubový šampion BC ČR (2014)","Aktivní šampion BC ČR","Master of Dogdancing 1 · dogdancing HTM1, HTM2, MD1","agility MA1, MA2"],"Výstavy · sport"],
  ["calvin","Calvin","Bombay Sapphire Tergy · nar. 2012",["Aktivní šampion BC ČR","Master of Dogdancing 1","dogdancing HTM1, MD1, F1, DWD1, DWD2","agility MA1, MA2","dogracingová licence, coursing, beagletrekking"],"Dogdancing · sport"],
- ["ferda","Ferda","JCh. Fernet Stock Tergyan · nar. 2015",["Klubový šampion BC ČR (2018)","Český junior šampion, CACIB","BZH Hlavenec 2017: I. cena"],"Výstavy · práce"],
- ["roxy","Roxy","Absolut Vanilia Royal Brand · vrh A, 2017",["Klubový šampion BC ČR (2024)","Vítězka speciální výstavy veteránů 2025","zkoušky DwD1, MD1 a F1","vytrvalostní zkouška, canicross, dogbiatlon"],"Výstavy · sport"],
+ ["ferda","Ferda","ICh. Fernet Stock Tergyan · nar. 2015",["Interšampion","Klubový šampion BC ČR (2018)","Český junior šampion","BZH Hlavenec 2017: I. cena"],"Výstavy · práce"],
+ ["roxy","Roxy","Ch. Absolut Vanilia Royal Brand · vrh A, 2017",["Klubový šampion BC ČR (2024)","Vítězka speciální výstavy veteránů 2025","zkoušky DwD1, MD1 a F1","vytrvalostní zkouška, canicross, dogbiatlon"],"Výstavy · sport"],
  ["berry","Berry","Absolut Berry Acai Royal Brand · vrh A, 2017",["Klubový vítěz veteránů 2025, Vítěz speciální výstavy veteránů 2025","BOV a CACIB-V – Intercanis Brno 2025","šampion z našeho vrhu A, otec štěňat v dalších chovatelských stanicích"],"Výstavy · odchov"],
- ["elsa","Elsa","Bright Queen Elsa Royal Brand · vrh B, 2021",["Český šampion práce (2024)","Klubový šampion BC ČR (2024)","Aktivní šampion BC ČR","3× BOB a CACIB, 2× BOS a CACIB na mezinárodních výstavách","Klubová vítězka BZH 2023","Top výstavní bígl roku: 4. místo 2023, 3. místo 2024","MČR v mushingu 2024: 1. místo bíglů v canicrossu i bikejöringu"],"Výstavy · práce · sport"],
+ ["elsa","Elsa","ICh. Bright Queen Royal Brand · vrh B, 2021",["Interšampion","Český šampion práce (2024)","Klubový šampion BC ČR (2024)","Aktivní šampion BC ČR","3× BOB a CACIB, 2× BOS a CACIB na mezinárodních výstavách","Klubová vítězka BZH 2023","Top výstavní bígl roku: 4. místo 2023, 3. místo 2024","MČR v mushingu 2024: 1. místo bíglů v canicrossu i bikejöringu"],"Výstavy · práce · sport"],
  ["beauty","Beauty","Beauty with Heartie Royal Brand · vrh B, 2021",["Klubový šampion BC ČR (2025)","BOS a CACIB – MVP České Budějovice 2025","Nejlepší jedinec pracovní třídy – SV Kestřany 2025","Top výstavní bígl roku 2025: 9. místo"],"Výstavy · práce"],
- ["kremik","Krémík","Crème de la Crème Royal Brand · vrh C, 2023",["Klubový šampion BC ČR (2025)","Klubový vítěz BZH 2024 (Hlavenec) a 2026 (Sulejovice)","BOB a CACIB – MVP České Budějovice 2025","2× BOJ a CACIB-J (2024)","MČR v mushingu 2024: 1. místo bíglů v canicrossu"],"Práce · výstavy · sport"],
+ ["kremik","Krémík","ICh. Créme de la Créme Royal Brand · vrh C, 2023",["Interšampion","Klubový šampion BC ČR (2025)","Klubový vítěz BZH 2024 (Hlavenec) a 2026 (Sulejovice)","BOB a CACIB – MVP České Budějovice 2025","2× BOJ a CACIB-J (2024)","MČR v mushingu 2024: 1. místo bíglů v canicrossu"],"Práce · výstavy · sport"],
  ["karamelka","Karamelka","Caramel Queen Royal Brand · vrh C, 2023",["CAC – MVP České Budějovice 2025"],"Výstavy"],
  ["kesu","Kešu","Cashew Cream Royal Brand · vrh C, 2023",["Nadějná 1 ve třídě štěňat – Prague Expo Dog 2023"],"Výstavy"],
  ["susa","Sůša","Cookie Princess Royal Brand · vrh C, 2023",["MČR v mushingu 2024: 1. místo bíglů v canicrossu (CCW14)"],"Sport"]
