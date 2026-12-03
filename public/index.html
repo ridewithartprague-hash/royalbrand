@@ -121,6 +121,12 @@ html.lock{overflow:hidden}
 .pic svg{width:34%;opacity:.5}
 .pic .no{position:absolute;top:16px;left:18px;font-family:"Bodoni Moda",serif;font-style:italic;font-size:15px;color:#cdb9a3}
 .pic .tag{position:absolute;bottom:16px;left:18px;right:18px;font-size:12.5px;color:#a89684;border-top:1px solid rgba(255,255,255,.12);padding-top:10px}
+.kids{margin-top:80px;border-top:1px solid var(--line);padding-top:48px}
+.kids h3{font-size:clamp(28px,3.4vw,42px)}.kids h3 em{color:var(--tan)}.kids>p{color:var(--soft);margin:10px 0 0}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:32px}
+.kid{background:var(--card);border:1px solid var(--line);padding:20px 20px 22px}
+.kid b{display:block;font-family:"Bodoni Moda",serif;font-weight:400;font-size:20px;line-height:1.2;margin:2px 0 8px}
+.kid small{display:block;font-size:13px;color:var(--soft)}.kid p{margin:10px 0 0;font-size:14.5px;color:var(--soft)}
 .dog .in{padding:26px 24px 28px;display:flex;flex-direction:column;flex:1}
 .call{font-family:"Bodoni Moda",serif;font-style:italic;color:var(--tan);font-size:18px}
 .dog h3{margin:2px 0 14px}
@@ -287,6 +293,7 @@ footer a{color:#c9b9a7;text-decoration:none}footer a:hover{color:var(--tan2)}
  <div class="wrap">
   <div class="head"><div><p class="kick rv">Smečka</p><h2 class="rv">Naše <em>smečka</em></h2></div><p class="lead rv" style="max-width:40ch;margin:0">Calvin, Ferda, Roxy, Elsa, Krémík a Mia žijí s námi doma. A vzpomínáme na Brandy, se kterou to všechno začalo.</p></div>
   <div class="dogs" id="dogs"></div>
+  <div class="kids"><h3 class="rv">Z našich <em>vrhů</em></h3><p class="rv">Bíglové, kteří se u nás narodili a dnes žijí v jiných rodinách.</p><div class="kgrid" id="kids"></div></div>
  </div>
 </section>
 
@@ -371,6 +378,20 @@ const dogs=[
  {call:"Brandy",name:"ICh. Brandy Tergy",mem:1,text:"Zakladatelka naší stanice. Pohodářka, která celou smečku naučila, co znamená být bígl. Už není mezi námi, ale v našich srdcích zůstává navždy.",spec:[["Role","zakladatelka chovu"],["Zdraví","MLS · NCCD · FVII · IGS N/N"],["Tituly","Interšampion, Grand šampion CZ/SK, Klubový šampion"]]}
 ];
 document.getElementById("dogs").innerHTML=dogs.map(d=>`<article class="dog rv">${pic(d.call,"Fotografie bude doplněna",slug(d.call))}<div class="in"><span class="call">${esc(d.call)}${d.mem?" · in memoriam":""}</span><h3>${esc(d.name)}</h3><p>${esc(d.text)}</p><dl class="spec">${d.spec.map(s=>`<div><dt>${esc(s[0])}</dt><dd>${esc(s[1])}</dd></div>`).join("")}</dl></div></article>`).join("");
+const K=[
+ ["Béda","Absolut Cherrykran Royal Brand","vrh A · 2017",""],
+ ["Berry","Absolut Berry Acai Royal Brand","vrh A · 2017","Šampion, Klubový vítěz veteránů 2025"],
+ ["Rokýsek","Absolut Wild Tea Royal Brand","vrh A · 2017",""],
+ ["Ruby","Absolut Ruby Red Royal Brand","vrh A · 2017",""],
+ ["Beauty","Beauty with Heartie Royal Brand","vrh B · 2021","Klubový šampion BC ČR 2025"],
+ ["Maggie","Born to be Magic Royal Brand","vrh B · 2021","agility"],
+ ["Amynka","Cupcake Diva Royal Brand","vrh C · 2023",""],
+ ["Kešu","Cashew Cream Royal Brand","vrh C · 2023","Nadějná 1 – Prague Expo Dog 2023"],
+ ["Sůša","Cookie Princess Royal Brand","vrh C · 2023","1. místo bíglů v canicrossu, MČR v mushingu 2024"],
+ ["Bailey","Cotton Candy Royal Brand","vrh C · 2023",""],
+ ["Karamelka","Caramel Queen Royal Brand","vrh C · 2023","CAC – MVP České Budějovice 2025"]
+];
+document.getElementById("kids").innerHTML=K.map(k=>`<div class="kid rv"><span class="call">${esc(k[0])}</span><b>${esc(k[1])}</b><small>${esc(k[2])}</small>${k[3]?`<p>${esc(k[3])}</p>`:""}</div>`).join("");
 
 const L={
  A:{sire:["Otec","ICh. Fernet Stock Tergyan"],dam:["Matka","ICh. Brandy Tergy"],meta:"Narozen 22. 3. 2017 · 3 pejsci a 2 fenky",pups:[["Absolut Cherrykran Royal Brand","Béda"],["Absolut Berry Acai Royal Brand","Berry"],["Absolut Wild Tea Royal Brand","Rokýsek"],["Absolut Ruby Red Royal Brand","Ruby"],["Ch. Absolut Vanilia Royal Brand","Roxy"]]},
