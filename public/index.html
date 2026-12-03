@@ -37,8 +37,8 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
 .lead{font-size:clamp(17px,1.5vw,20px);color:var(--soft);line-height:1.6}
 .band[data-lt]{background:var(--ivory2);color-scheme:light;color:var(--ink)}
 .dk{background:var(--choc);color:var(--ivory)}.dk .lead{color:#b9a998}
-.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}.rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.mq-in{animation:none!important}}
+.rv{--e:cubic-bezier(.2,.65,.25,1);opacity:0;transform:translateY(54px);filter:blur(5px);transition:opacity 1.2s var(--e) var(--d,0s),transform 1.2s var(--e) var(--d,0s),filter 1.2s ease var(--d,0s)}.rv.in{opacity:1;transform:none;filter:none}
+.dog.rv{transition:opacity 1.2s var(--e) var(--d,0s),transform 1.2s var(--e) var(--d,0s),filter 1.2s ease var(--d,0s),box-shadow .5s}.dog.rv.in.done{transition:opacity 1.2s var(--e) var(--d,0s),transform .5s ease,filter 1.2s ease var(--d,0s),box-shadow .5s}
 
 /* header */
 header{position:fixed;inset:0 0 auto;z-index:20;transition:background .4s,border-color .4s;border-bottom:1px solid transparent;color:var(--ivory)}
@@ -245,10 +245,10 @@ footer a{color:#c9b9a7;text-decoration:none}footer a:hover{color:var(--tan2)}
 <section class="hero" id="uvod">
  <div class="wrap">
   <div>
-   <p class="kick">Chovatelská stanice bíglů · od roku 2015</p>
-   <h1>Royal <em>Brand</em></h1>
-   <p class="lead">Bíglové s vynikajícím původem, zdravím a povahou. Vyrůstají doma, mezi lidmi, a vynikají ve výstavním kruhu, na parkuru i na trati.</p>
-   <div class="btns"><a class="btn f" href="#vrhy">Vrhy a štěňátka →</a><a class="btn o" href="#psi">Naši bíglové</a></div>
+   <p class="kick rv hr">Chovatelská stanice bíglů · od roku 2015</p>
+   <h1 class="rv hr">Royal <em>Brand</em></h1>
+   <p class="lead rv hr">Bíglové s vynikajícím původem, zdravím a povahou. Vyrůstají doma, mezi lidmi, a vynikají ve výstavním kruhu, na parkuru i na trati.</p>
+   <div class="btns rv hr"><a class="btn f" href="#vrhy">Vrhy a štěňátka →</a><a class="btn o" href="#psi">Naši bíglové</a></div>
   </div>
  </div>
  <span class="hint">Sem přijde hlavní fotka (foto/hero.jpg)</span>
@@ -437,12 +437,14 @@ document.getElementById("mq").innerHTML=[...M,...M].map(m=>`<span>${esc(m)}</spa
 
 
 const hd=document.getElementById("hd");const onS=()=>hd.classList.toggle("s",scrollY>40);addEventListener("scroll",onS,{passive:true});onS();
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+const io=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach(e=>{e.target.classList.add("in");io.unobserve(e.target)}),{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+const rvs=[...document.querySelectorAll(".rv")];
+rvs.forEach(el=>{const sib=[...el.parentElement.children].filter(x=>x.classList.contains("rv"));const i=sib.indexOf(el);if(i>0)el.style.setProperty("--d",Math.min(i,6)*.13+"s");const end=e=>{if(e.target!==el||e.propertyName!=="transform")return;el.style.removeProperty("--d");el.classList.add("done");el.removeEventListener("transitionend",end)};el.addEventListener("transitionend",end)});
+const revealAll=h=>rvs.forEach(el=>{if(h||!el.classList.contains("hr"))io.observe(el)});
 const gate=document.getElementById("gate"),root=document.documentElement;
 const openGate=()=>{root.classList.remove("ck");gate.classList.remove("out");root.classList.add("lock");gate.querySelector(".btn.f").focus({preventScroll:true})};
-if(!root.classList.contains("ck"))openGate();
-gate.addEventListener("click",e=>{const b=e.target.closest("button[data-c]");if(!b)return;try{localStorage.setItem("rb-cookies",b.dataset.c)}catch(_){}gate.classList.add("out");root.classList.remove("lock");setTimeout(()=>root.classList.add("ck"),1600)});
+const gateOn=!root.classList.contains("ck");if(gateOn)openGate();revealAll(!gateOn);
+gate.addEventListener("click",e=>{const b=e.target.closest("button[data-c]");if(!b)return;try{localStorage.setItem("rb-cookies",b.dataset.c)}catch(_){}gate.classList.add("out");root.classList.remove("lock");setTimeout(()=>revealAll(1),450);setTimeout(()=>root.classList.add("ck"),1600)});
 document.getElementById("ckset").addEventListener("click",e=>{e.preventDefault();openGate()});
 document.getElementById("y").textContent=new Date().getFullYear();
 document.getElementById("f").addEventListener("submit",e=>{e.preventDefault();const n=document.getElementById("fn").value.trim(),m=document.getElementById("fe").value.trim(),ok=document.getElementById("ok");ok.textContent=(!n||!/^\S+@\S+\.\S+$/.test(m))?"Vyplňte prosím jméno a platný e-mail.":"Odesílání zapojíme při spuštění webu. Zatím pište na info@royalbrand.cz."});
