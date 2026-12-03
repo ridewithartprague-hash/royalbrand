@@ -1,5 +1,7 @@
 # Royal Brand – web chovatelské stanice bíglů
 
+> Otevřené otázky a chybějící údaje jsou v `DOPLNIT.md`. Na začátku práce je chovatelce připomeň.
+
 - Statický web: vše je v `public/index.html` (HTML + CSS + JS v jednom souboru), fotky v `public/foto/`.
 - Nasazení: Cloudflare Workers Builds. Každý push do větve `main` se automaticky nasadí na royalbrand.cz.
 - Po každé úpravě změny rovnou commitni a pushni do `main` (žádné pull requesty, pokud o ně nepožádám).
