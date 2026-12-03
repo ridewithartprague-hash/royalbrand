@@ -30,6 +30,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
 .kick{font-size:14px;font-weight:700;color:var(--tan);margin-bottom:18px;display:flex;align-items:center;gap:12px}
 .kick::before{content:"";width:34px;height:1px;background:currentColor}
 .lead{font-size:clamp(17px,1.5vw,20px);color:var(--soft);line-height:1.6}
+.band[data-lt]{background:var(--ivory2);color-scheme:light;color:var(--ink)}
 .dk{background:var(--choc);color:var(--ivory)}.dk .lead{color:#b9a998}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.mq-in{animation:none!important}}
@@ -241,7 +242,7 @@ footer a{color:#c9b9a7;text-decoration:none}footer a:hover{color:var(--tan2)}
  </div>
 </section>
 
-<section class="band" id="psi" style="background:var(--ivory2)">
+<section class="band" id="psi" data-lt>
  <div class="wrap">
   <div class="head"><div><p class="kick rv">Smečka</p><h2 class="rv">Naši <em>bíglové</em></h2></div><p class="lead rv" style="max-width:40ch;margin:0">Každý má svůj příběh, svou povahu a disciplínu, ve které je nejšťastnější.</p></div>
   <div class="dogs" id="dogs"></div>
@@ -261,7 +262,7 @@ footer a{color:#c9b9a7;text-decoration:none}footer a:hover{color:var(--tan2)}
  </div>
 </section>
 
-<section class="band" style="background:var(--ivory2)">
+<section class="band" data-lt>
  <p class="quote rv">„Brandy a Calvin mi změnili život. Díky nim jsem našla to, čemu se chci věnovat.“</p>
  <p class="sig rv">— chovatelka, Royal Brand</p>
 </section>
@@ -273,7 +274,7 @@ footer a{color:#c9b9a7;text-decoration:none}footer a:hover{color:var(--tan2)}
  </div>
 </section>
 
-<section class="band" id="galerie" style="background:var(--ivory2)">
+<section class="band" id="galerie" data-lt>
  <div class="wrap">
   <div class="head"><div><p class="kick rv">Galerie</p><h2 class="rv">Ze života <em>smečky</em></h2></div><div class="gnav"><button id="pv" aria-label="Předchozí fotka">←</button><button id="nx" aria-label="Další fotka">→</button></div></div>
   <div class="gal" id="gal" tabindex="0" aria-label="Galerie"></div>
